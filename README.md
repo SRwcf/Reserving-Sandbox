@@ -1,9 +1,7 @@
 # Reserving-Sandbox
-In Property and Casualty (P&C) insurance analytics, bridging domain specific mathematical algorithms with modern interactive software architecture represents a crucial frontier. The  Reserving Sandbox  is a full stack personal project designed to demonstrate how classical actuarial loss reserving methodologies can be translated into an accessible, interactive web application.
+In Property and Casualty (P&C) insurance analytics, bridging domain specific mathematical algorithms with modern interactive software architecture represents a crucial frontier. The  Reserving-Sandbox  is a full stack personal project designed to demonstrate how classical actuarial loss reserving methodologies can be translated into an accessible, interactive web application.
 
-This portfolio summary report provides a technical examination of the Reserving Sandbox for actuarial and data science evaluators. It outlines the foundational actuarial challenge of Incurred But Not Reported ( $\text{IBNR}$ ) loss estimation, dissects the mathematical mechanics of the four underlying reserving algorithms, articulates the multi-tier software stack (Python, SQL, React), highlights its linkage to open-source tools such as chainladder-python.
-
-The Reserving Sandbox incorporates four classic deterministic reserving algorithms, enabling users to contrast baseline development projections with hybrid loss ratio and claim count models across synthetic datasets.
+It incorporates four classic deterministic reserving algorithms, enabling users to contrast baseline development projections with hybrid loss ratio and claim count models across synthetic datasets.
 
     +---------------------------------------------------------------------------------------+
 
@@ -33,10 +31,8 @@ System Component Architecture
                                                             
         +------------------+         +--------------------+         +-----------------------+
 
-Data Layer (SQL) : Raw claims transaction logs and policy exposure records are queried, filtered, and aggregated using SQL window functions and group-by aggregations. The database layer transforms unformatted claim transactions into structured, balanced loss development triangles across four simulated P&C lines of business.
+# Future Enhancements
 
-Analytics Engine (Python) : Mathematical algorithms and array transformations are executed in Python utilizing vectorization through numpy and tabular structures via pandas. The analytical layer computes age-to-age factors, tail factors, cumulative development multipliers, and matrix-based  $\text{IBNR}$  projections.
+Ongoing - Integration of more exotic tail factors (curve fitting, exponential decay) and export capabilities (PDF reports, Excel triangles).
 
-User Interface (React & Create React App) : Built with React and bootstrapped using Create React App (npm start for local development, npm test for automated unit testing, and npm run build for optimized production bundling), the client interface provides an interactive, responsive control panel. Users can dynamically switch between lines of business, override expected loss ratios, adjust development factor averages, and visually inspect real-time reserve sensitivity graphs.
-
-A distinguishing feature of the project's background is its connection to open-source actuarial software development. As documented in the repository guidelines for chainladder-python, the package aligns with data science conventions by adopting syntax patterns similar to pandas for data manipulation and scikit-learn for estimator construction. Maintaining this core open-source package directly informed the design of the Reserving Sandbox, ensuring that the application's underlying calculations adhere to industry standards used by professional casualty actuaries worldwide.
+2027 Releases - Replacing synthetic datasets with new loss reserving data pulled from **NAIC Schedule P with Additional Accident Years** and multi-currency and inflation adjustments features.
